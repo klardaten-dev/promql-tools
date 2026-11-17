@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.3
+- Updated to **Prometheus 3.16**: the new experimental `integral()` function is known (completion, docs, checks).
+  Duration expressions (`x[5m + 1m]`, `offset (1h * 2)`) and the `anchored`/`smoothed` modifiers are stable since 3.16,
+  so they are now reported as a hint that older versions need a feature flag, no longer as "experimental".
+- Rule files: YAML anchors, aliases and merge keys (`expr: &expr ...`, `expr: *expr`, `- <<: *rule`) no longer give
+  false errors ("Field 'expr' must not be empty", "Unknown rule field '<<'"); Prometheus supports them.
+- Recording rule names that Prometheus 3 accepts (UTF-8 names, e.g. `my-metric`) are a weak warning instead of a warning.
+- Duration arithmetic: division or modulo by zero (`x[5m / 0]`) and durations beyond Prometheus' range are errors, as
+  in Prometheus.
+- Tested on 286 real rule files (awesome-prometheus-alerts, Mimir, Loki, Tempo, OpenShift, kube-prometheus, Ceph, Rook,
+  node_exporter, Thanos, Prometheus) plus Prometheus' own test suite: the plugin agrees with the Prometheus 3.16 parser
+  on all 5,328 expressions.
+
 ## 1.0.2
 - **Reformat Code** (Ctrl+Alt+L) in `.promql` files formats every expression like `promtool promql format`. Comments and
   blank lines between expressions stay; expressions with syntax errors or comments inside are left alone.

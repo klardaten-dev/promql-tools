@@ -28,15 +28,16 @@ Install: *Settings → Plugins → Marketplace → search "PromQL"*.
   values used in the file
 - **Format like `promtool promql format`** (Alt+Enter → *Format expression*): the same output as Prometheus' own
   formatter, also directly in the `expr:` of rule files (long results become a YAML `|` block). Checked against the
-  Prometheus 3.15 formatter on 3,300+ real and test expressions: identical output for every one.
+  Prometheus 3.16 formatter on 4,500+ real and test expressions: identical output for every one.
   *Format all expressions in this file* does every `expr:` of a rule file at once; in `.promql` files Reformat Code
   (Ctrl+Alt+L) formats them all.
-- **Quick documentation** (Ctrl+Q / F1) for all functions and aggregation operators (Prometheus 3.15)
+- **Quick documentation** (Ctrl+Q / F1) for all functions and aggregation operators (Prometheus 3.16)
 - Highlighting with configurable colors (*Settings → Editor → Color Scheme → PromQL*), brace matching, commenting
 
-Tested against the real Prometheus 3.15 parser: of 3,833 expressions from Prometheus' own test suite, kube-prometheus,
-Thanos and awesome-prometheus-alerts, 3,825 get the same valid/invalid verdict from the plugin as from Prometheus (the
-other 8 are edge cases of experimental syntax), and so do all of 2,986 randomly broken variants of real alert expressions.
+Tested against the real Prometheus 3.16 parser: all 5,328 expressions from Prometheus' own test suite and 286 real rule
+files (kube-prometheus, Thanos, awesome-prometheus-alerts, Grafana Mimir/Loki/Tempo, OpenShift, Ceph, Rook, node_exporter)
+get the same valid/invalid verdict from the plugin as from Prometheus, and so do all of 2,986 randomly broken variants of
+real alert expressions (tested with 1.0.0).
 
 Known limitation: an `expr:` written as a double-quoted YAML string with escapes (`"up{job=\"x\"}"`) or a single-quoted
 string with `''` is not analysed (use plain, single-quoted or block scalars — as almost all rule files do).
