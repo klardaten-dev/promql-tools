@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.0.4
+- Updated to **Prometheus 3.17**:
+  - New bitwise operators `bitand`, `bitor`, `bitxor` (e.g. `(node_timex_status bitand 64) != 0`): parsed with the same
+    precedence as `*`, checked like other arithmetic operators, documented (Ctrl+Q). A hint notes that they need 3.17+.
+  - Unquoted names with dots or Unicode letters (`sum by (k8s.pod.name) (http.server.duration_count)`,
+    `{service.name="x"}`) no longer show false errors. A hint notes that older versions need them quoted
+    (`{"k8s.pod.name"}`) or, in 3.16, `--enable-feature=promql-unquoted-utf8-names`.
+  - `info(v, {})` is an error, as in Prometheus 3.17 (write `info(v)` to add all data labels).
+- Formatter follows the Prometheus 3.17 printer: dotted/Unicode metric names print as `{__name__="..."}`, a signed base
+  of `^` is put in parentheses (`(+Inf) ^ 2`), durations are rounded to whole milliseconds (`(1s1ms)`).
+- Function docs refreshed from the 3.17 documentation (`info`, `max_of`, `min_of`).
+- Checked against the Prometheus 3.17 parser and formatter on 4,796 expressions (Prometheus' own tests and rule files of
+  kube-prometheus, Thanos, Mimir, awesome-prometheus-alerts): same valid/invalid verdict for all of them, identical
+  formatting for every expression the formatter supports.
+
 ## 1.0.3
 - Updated to **Prometheus 3.16**: the new experimental `integral()` function is known (completion, docs, checks).
   Duration expressions (`x[5m + 1m]`, `offset (1h * 2)`) and the `anchored`/`smoothed` modifiers are stable since 3.16,
